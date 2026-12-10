@@ -46,8 +46,8 @@ create or replace function public.get_project_rating(p_project_slug text) return
 revoke all on function public.get_project_rating(text) from public; grant execute on function public.get_project_rating(text) to anon,authenticated;
 create or replace function public.get_all_project_ratings() returns table(project_slug text,avg_stars numeric,vote_count bigint) language sql stable security definer set search_path='' as $$ select pr.project_slug,round(avg(pr.stars)::numeric,1),count(*)::bigint from public.project_ratings as pr group by pr.project_slug; $$;
 revoke all on function public.get_all_project_ratings() from public; grant execute on function public.get_all_project_ratings() to anon,authenticated;`;
-const SUPABASE_URL="https://auhgmikybptobqzxncqi.supabase.co";
-const SUPABASE_KEY="sb_publishable_QcqVU5IglIsezx1CoBgtKw_77XN6EOv";
+const SUPABASE_URL="https://rbyetrufkgltqdzofioi.supabase.co";
+const SUPABASE_KEY="sb_publishable_fZjVAcrvSWn4sLgUd3HoaA_6ZUP2Ik9";
 let db=null,user=null,mode="login",returnSection="home",filter="all",activeProject=null,myRating=null;
 const app=document.getElementById("app"),$=s=>document.querySelector(s);
 function profile(p){return PROFILE[p]||PROFILE.golgix}
